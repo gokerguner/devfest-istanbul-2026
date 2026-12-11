@@ -1,0 +1,12 @@
+# secrets and local config
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# large or private outputs
+data/
+runs/
