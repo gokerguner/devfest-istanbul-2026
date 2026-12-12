@@ -79,10 +79,11 @@ Post-hoc, betimsel (ön kayıtta yok; karar dili uygulanmaz): API hatası alan i
 ## Harcama (ledger)
 
 - correction: 0.03 USD
+- demo: 0.09 USD
 - probe: 0.12 USD
 - run: 35.94 USD
 - smoke: 0.01 USD
-- toplam: 36.10 USD
+- toplam: 36.19 USD
 
 ### Tahmin ve gerçek (yalnızca skorlu koşular)
 
