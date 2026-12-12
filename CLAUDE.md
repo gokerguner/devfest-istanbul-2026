@@ -41,7 +41,7 @@ Bu kurallar sunumun dayandığı rehberden geliyor (Enes Fehmi Manan, *LLM ve Em
 - İstatistik fonksiyonlarının ve scorer'ların birim testleri var. İstatistik testleri SPEC.md §7'deki çözümlü örnekleri tutturur.
 - Her yerde deterministik seed; seed'ler `sha256(ad)`'dan türetilir.
 - Türkçe metin: scorer'larda Türkçe duyarlı küçük harfe çevirme (İ→i, I→ı). Türkçe string'de düz `.lower()` kullanma.
-- Kod yorumları, değişken adları ve commit mesajları İngilizce olabilir; README'nin önce İngilizce, sonra Türkçe bölümü var ve yeni gelen birini klondan `make demo`'ya en fazla 10 komutta götürür.
+- Kod yorumları, değişken adları ve commit mesajları İngilizce olabilir. README iki dosyadır: İngilizce `README.md` ve Türkçe `README.tr.md`. Başlığın altındaki bağlantılar iki dil arasında geçiş sağlar. İkisi aynı içeriği taşır, biri değişince öteki de güncellenir. Hızlı başlangıç bölümü yeni gelen birini klondan `make demo`'ya en fazla 10 komutta götürür.
 - README ve kod nötr ve teknik kalır: şirket, ürün ya da topluluk tanıtımı yok.
 
 ## Komutlar
