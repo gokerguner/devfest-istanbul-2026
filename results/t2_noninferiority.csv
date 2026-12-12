@@ -1,0 +1,2 @@
+label,cheapest,best,diff,ci_lo,ci_hi,margin,non_inferior
+exploratory,gptoss,gemini,-0.011111111111111108,-0.016666666666666663,-0.00611111111111111,-0.03,True

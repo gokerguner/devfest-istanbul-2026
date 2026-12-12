@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import matplotlib
+import matplotlib.ticker
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -58,6 +59,9 @@ def t2_score_vs_cost() -> None:
     for xi, yi, name in zip(x, 100 * df.field_score, df.model):
         ax.annotate(name, (xi, yi), xytext=(10, 6), textcoords="offset points")
     ax.set_xscale("log")
+    ax.xaxis.set_major_locator(matplotlib.ticker.LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}".replace(".", ",")))
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_xlabel("tam doğru item başına maliyet (USD / 1000 item, log)")
     ax.set_ylabel("alan skoru (%), %95 bootstrap")
     _save(fig, "2_t2_score_vs_cost")
@@ -98,7 +102,7 @@ def t2_holm_matrix() -> None:
     ax.set_xticks(range(len(models)), models, rotation=30)
     ax.set_yticks(range(len(models)), models)
     n_sig = int(df.significant.sum())
-    ax.set_title(f"satır − sütun, alan skoru (puan); {n_sig}/{len(df)} Holm sonrası anlamlı")
+    ax.set_title(f"satır − sütun, alan skoru (puan)\n{n_sig}/{len(df)} çift Holm sonrası anlamlı", fontsize=18)
     _save(fig, "4_t2_holm_matrix")
 
 
