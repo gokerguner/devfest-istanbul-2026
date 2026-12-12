@@ -1,4 +1,4 @@
-"""The guide's worked examples (SPEC §7) must be reproduced exactly."""
+"""Worked examples with known answers must be reproduced exactly."""
 
 import numpy as np
 import pytest
@@ -19,7 +19,7 @@ from bench.stats import (
 SEED = seed_from_name("test_stats")
 
 
-# Guide 5.2, example 3: n = 1000, b = 60, c = 30.
+# Paired example: n = 1000, b = 60, c = 30.
 def test_paired_example_se():
     assert round(paired_se_diff(60, 30, 1000) * 100, 3) == 0.944
 
@@ -41,7 +41,7 @@ def test_mcnemar_no_discordant_pairs():
     assert mcnemar_exact(0, 0) == 1.0
 
 
-# Guide 5.4, example 5.
+# Holm example with four p-values.
 def test_holm_example():
     adjusted = holm([0.004, 0.011, 0.020, 0.040])
     assert adjusted == pytest.approx([0.016, 0.033, 0.040, 0.040])
@@ -51,7 +51,7 @@ def test_holm_keeps_input_order_and_clips():
     assert holm([0.9, 0.01, 0.5]) == pytest.approx([1.0, 0.03, 1.0])
 
 
-# Guide 5.3, example 4.
+# Sign-flip example, n = 4 (exhaustive).
 def test_sign_flip_example_exact():
     assert sign_flip_test([0.10, 0.05, -0.02, 0.07], seed=SEED) == 0.25
 

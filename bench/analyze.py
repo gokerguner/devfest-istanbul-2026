@@ -1,4 +1,4 @@
-"""Every number in results/ comes from here, recomputed from runs/*/items.jsonl (guide 7.10)."""
+"""Every number in results/ comes from here, recomputed from runs/*/items.jsonl."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def _signed(x: float) -> str:
 
 def decision(prefix: str, metric_loc: str, significant_text: str, diff: float, lo: float, hi: float,
              p_holm: float) -> str:
-    """Decision language from SPEC §5 / PREREG. Differences are in points (x100).
+    """Decision language from PREREG §8. Differences are in points (x100).
 
     An interval that contains 0 always reads "saptanabilir fark yok", never "fark yok".
     """

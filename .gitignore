@@ -10,3 +10,7 @@ __pycache__/
 # large or private outputs
 data/
 runs/
+
+# local working notes (kept on disk, not published)
+SPEC.md
+CLAUDE.md

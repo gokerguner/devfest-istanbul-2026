@@ -1,4 +1,4 @@
-"""T2 scorer: field-level exact match after fixed normalization (SPEC §4 T2).
+"""T2 scorer: field-level exact match after fixed normalization (PREREG §4).
 
 Parsing rule (frozen in PREREG): the reply, stripped, must be either one bare JSON
 object or one fenced ```json block containing one. Anything else is invalid_json.

@@ -35,7 +35,7 @@ def env(key: str, default: str | None = None) -> str:
 
 
 def seed_from_name(name: str) -> int:
-    """First 8 bytes of sha256(name), big-endian (SPEC §7)."""
+    """First 8 bytes of sha256(name), big-endian (PREREG §6)."""
     return int.from_bytes(hashlib.sha256(name.encode("utf-8")).digest()[:8], "big")
 
 

@@ -55,7 +55,7 @@ def new_manifest(run_id: str, settings: dict, extra: dict) -> dict:
 
 
 def load_or_create(path: Path, run_id: str, settings: dict, extra: dict) -> dict:
-    """Mixed settings under one run_id are refused (guide 1.8)."""
+    """Mixed settings under one run_id are refused."""
     if path.exists():
         manifest = json.loads(path.read_text(encoding="utf-8"))
         if manifest["settings_sha256"] != settings_sha256(settings):

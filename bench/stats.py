@@ -1,4 +1,4 @@
-"""Interval estimates and paired tests (SPEC §7).
+"""Interval estimates and paired tests (PREREG §6).
 
 Every randomized function takes an explicit seed; callers derive it with
 bench.config.seed_from_name(test_name).

@@ -52,7 +52,7 @@ def build_task(track: str, variant: str, split: str = "test") -> Task:
 
     system_path = PROMPTS / "t2_system.txt"
     items = t2gen.build_set(variant)
-    t2score.self_test(items)  # must pass before every run (guide 4.1, 11.1)
+    t2score.self_test(items)  # must pass before every scored run (PREREG §4)
     data_bytes = "".join(json.dumps(it, ensure_ascii=False) + "\n" for it in items).encode()
 
     def score_t2(text: str, item: dict) -> dict:
@@ -142,7 +142,7 @@ async def call_items(task: Task, spec: ModelSpec, project: str, items: list[dict
 
 
 def check_effective(rec: dict, spec: ModelSpec) -> None:
-    """Stop loudly if the API did not run what was asked (guide 10.6)."""
+    """Stop loudly if the API did not run what was asked."""
     if rec["returned_model_id"] and spec.returned_model_id and rec["returned_model_id"] != spec.returned_model_id:
         raise RuntimeError(f"{spec.key}: API returned model {rec['returned_model_id']!r}, "
                            f"smoke recorded {spec.returned_model_id!r}")
