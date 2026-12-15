@@ -14,3 +14,6 @@ runs/
 # local working notes (kept on disk, not published)
 SPEC.md
 CLAUDE.md
+
+# macOS
+.DS_Store
